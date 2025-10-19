@@ -250,7 +250,6 @@ module ShellParser
     end
 
     def scan_double_quoted_parts
-      start_pos = @pos
       @pos += 1 # skip opening "
       parts = []
       literal_start = @pos
