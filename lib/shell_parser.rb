@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative 'shell_parser/version'
+
 # POSIX Shell Command Language Parser
 # Provides a simple AST for syntax highlighting and shell execution
 

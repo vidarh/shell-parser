@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require_relative 'shell_parser'
+require_relative '../lib/shell_parser'
 
 def show_word_structure(word, depth = 0)
   indent = "  " * depth

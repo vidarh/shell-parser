@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require_relative 'shell_parser'
+require_relative '../lib/shell_parser'
 
 def test(description, input, expected_type)
   print "Testing #{description}... "

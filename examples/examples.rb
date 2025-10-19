@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require_relative 'shell_parser'
+require_relative '../lib/shell_parser'
 
 # Example 1: Syntax Highlighting
 # The parser preserves position information for precise highlighting
