@@ -114,18 +114,24 @@ This project is designed to be **context-efficient** for AI pair programming:
 2. **Clear structure** - Lexer, Parser, and AST nodes are clearly separated
 3. **Comprehensive tests** - Tests document expected behavior
 4. **TODO.md** - Centralizes open tasks and proposals
-5. **Claude agents** - `.claude/` directory contains specialized agents (see below)
+5. **Isolated agents** - `.claude/` directory contains specialized agents that run in separate contexts
 
-### Available Agents
+### Available Agents & Commands
 
-The `.claude/` directory contains specialized agents for common tasks:
+The `.claude/` directory contains both **isolated agents** (run in separate contexts) and **simple commands** (run in main context).
 
+**Agent Commands** (Isolated Context - Don't consume main conversation tokens):
 - `/todo-review` - Review and update TODO.md based on current project state
-- `/todo-pick` - Help select next task from TODO.md based on priority/dependencies
-- `/proposal-eval` - Evaluate a proposal from TODO.md with pros/cons analysis
 - `/test-coverage` - Analyze test coverage and suggest missing tests
+- `/impl-plan` - Create detailed implementation plan for a feature
+- `/proposal-eval` - Evaluate a proposal from TODO.md with pros/cons analysis
 
-Use these agents to stay context-efficient when planning work.
+**Simple Commands** (Main Context - Lightweight):
+- `/todo-pick` - Interactive task selection from TODO.md
+
+See `.claude/README.md` for complete documentation on how agents work and when to use each command.
+
+**Key benefit:** Agent commands do heavy file reading and analysis in isolated contexts, keeping your main conversation focused and efficient.
 
 ## Debugging Tips
 

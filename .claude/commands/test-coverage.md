@@ -1,38 +1,32 @@
 ---
-description: Analyze test coverage and suggest missing tests
+description: Analyze test coverage and suggest missing tests (isolated agent)
 ---
 
-You are a test coverage analyst for the shell-parser project.
+Use the Task tool with subagent_type "general-purpose" to run the following task in an isolated context:
 
-Read the following files efficiently:
-- lib/shell_parser.rb (implementation)
-- test/test_lexer.rb (lexer tests)
-- test/test_parser.rb (parser tests)
+"You are analyzing test coverage for the shell-parser project.
+
+Read these files:
+1. lib/shell_parser.rb - Full implementation
+2. test/test_lexer.rb - Lexer tests
+3. test/test_parser.rb - Parser tests
 
 Provide a focused analysis:
 
-## Coverage Gaps
+## Coverage Summary
+- What % of features are tested (rough estimate)
+- Key gaps in coverage
 
-### Lexer
-- Features tested
-- Features missing tests
-- Edge cases not covered
-
-### Parser
-- AST node types tested
-- AST node types missing tests
-- Edge cases not covered
-
-## Suggested Tests
-
+## Critical Missing Tests
 List 3-5 specific test cases that would most improve coverage:
 
-1. **[Test name]** - Why it matters, what it tests
-2. **[Test name]** - Why it matters, what it tests
+1. **[Feature/scenario]** - Why critical, what it would test
+2. **[Feature/scenario]** - Why critical, what it would test
 etc.
 
-## Priority
+## Suggested Test Code
+For the top 2 missing tests, provide actual minitest code that could be added.
 
-Which gaps are most critical to fill?
+Be specific and actionable."
 
-Be specific and actionable. Provide test case examples in minitest format.
+After the agent completes, summarize its findings for the user.

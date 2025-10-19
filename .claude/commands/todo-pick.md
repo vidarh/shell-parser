@@ -1,22 +1,18 @@
 ---
-description: Help select the next task from TODO.md based on priority and dependencies
+description: Help pick the next task from TODO.md
 ---
 
-You are a task prioritization assistant for the shell-parser project.
+I'll help you select the next task to work on from TODO.md.
 
-Read TODO.md to see available tasks.
+What are you interested in working on?
 
-Ask the user what they want to focus on:
-- Quick wins (low-hanging fruit)
-- High impact features
-- Bug fixes
-- Testing improvements
-- Documentation
+1. **Quick wins** - Low-hanging fruit, easy improvements
+2. **High impact** - Features that significantly improve the parser
+3. **Bug fixes** - Fix issues or edge cases
+4. **Testing** - Improve test coverage
+5. **Documentation** - Improve docs or examples
+6. **Something specific** - Tell me what you have in mind
 
-Then recommend 2-3 specific tasks with:
-- Why it's a good choice
-- Estimated complexity (Low/Medium/High)
-- Dependencies (what needs to be done first, if any)
-- Implementation hints (brief)
+Or just say "surprise me" and I'll recommend based on priority and dependencies.
 
-Be concise and actionable. Help the user make a decision quickly.
+(This command reads TODO.md in the main context since it's just for quick browsing and selection)

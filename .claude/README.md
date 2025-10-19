@@ -1,98 +1,187 @@
-# Claude Code Agents
+# Claude Code Agents & Commands
 
-This directory contains specialized Claude Code agents (slash commands) to help with project planning and task management.
+This directory contains specialized agents and slash commands for the shell-parser project.
 
-## Available Agents
+## Architecture: Agents vs Slash Commands
 
-### `/todo-review`
-Reviews TODO.md and suggests updates based on current project state.
-- Identifies completed tasks
-- Flags stale tasks
-- Suggests new tasks
-- Evaluates proposals
+### Agents (Isolated Context)
+Agents run in **isolated contexts** with their own token budget. They don't consume your main conversation's context, making them ideal for:
+- Heavy file reading and analysis
+- Deep code inspection
+- Detailed reporting
+- Complex evaluation tasks
 
-Use when: You want to sync TODO.md with current code state.
+**How they work:** Slash commands invoke the Task tool, which launches an agent in a separate context. The agent does all the work independently and returns only its findings.
 
-### `/todo-pick`
-Helps select the next task to work on from TODO.md.
-- Asks about your focus area
-- Recommends 2-3 specific tasks
-- Provides complexity estimates
-- Notes dependencies
+### Slash Commands (Main Context)
+Simple slash commands run in your **main context**. Use them for:
+- Quick interactive tasks
+- Simple file browsing
+- User interaction and choices
+- Lightweight operations
 
-Use when: You're ready to start work and need to decide what to tackle.
+## Available Commands
 
-### `/proposal-eval`
-Provides detailed analysis of a proposal from TODO.md.
-- Pros/cons analysis
-- Technical approach suggestions
-- Alternative solutions
-- Clear recommendation
+### `/todo-review` (Agent-powered)
+**Type:** Isolated agent
+**Purpose:** Review TODO.md and suggest updates
 
-Use when: You're considering whether to implement a proposal.
+Launches an agent that:
+- Reads TODO.md, implementation code, and tests
+- Identifies completed, stale, and missing tasks
+- Suggests updates to proposals
+- Returns focused, actionable report
 
-### `/test-coverage`
-Analyzes test coverage and suggests missing tests.
-- Reviews existing tests
-- Identifies gaps
-- Suggests specific test cases
-- Prioritizes critical tests
+**When to use:** When you want to sync TODO.md with current code state without consuming main context.
 
-Use when: You want to improve test coverage.
+### `/test-coverage` (Agent-powered)
+**Type:** Isolated agent
+**Purpose:** Analyze test coverage and suggest improvements
 
-### `/impl-plan`
-Creates detailed implementation plan for a feature or task.
-- AST/Lexer/Parser changes needed
-- Specific code locations
-- Implementation order
-- Potential gotchas
+Launches an agent that:
+- Reads all implementation and test code
+- Identifies coverage gaps
+- Suggests specific missing tests
+- Provides actual test code examples
 
-Use when: You're about to implement a feature and want a roadmap.
+**When to use:** After adding features or when improving test suite.
 
-## Usage
+### `/impl-plan` (Agent-powered)
+**Type:** Isolated agent
+**Purpose:** Create detailed implementation plan for a feature
 
-Simply type the slash command in Claude Code:
+Launches an agent that:
+- Reads codebase architecture
+- Analyzes where changes are needed
+- Creates step-by-step implementation plan
+- Identifies potential issues
 
+**When to use:** Before starting work on a non-trivial feature.
+
+### `/proposal-eval` (Agent-powered)
+**Type:** Isolated agent
+**Purpose:** Evaluate a proposal from TODO.md
+
+Launches an agent that:
+- Reads proposal context and codebase
+- Analyzes pros/cons in depth
+- Considers alternatives
+- Provides clear go/no-go recommendation
+
+**When to use:** When deciding whether to pursue a proposal.
+
+### `/todo-pick` (Lightweight)
+**Type:** Simple slash command
+**Purpose:** Help select next task interactively
+
+Runs in main context:
+- Quick TODO.md browsing
+- Interactive task selection
+- No heavy analysis needed
+
+**When to use:** At start of coding session to pick a task.
+
+## Usage Examples
+
+### Using an agent command:
 ```
-/todo-review
+/test-coverage
 ```
 
-The agent will read the necessary files and provide focused, actionable guidance.
+Claude will:
+1. See the slash command expand to instructions
+2. Invoke the Task tool with appropriate prompt
+3. Agent runs in isolated context
+4. Results returned to main conversation
+5. Claude summarizes findings for you
 
-## Agent Design Principles
+### Using a simple command:
+```
+/todo-pick
+```
 
-All agents follow these principles:
+Claude will:
+1. See the slash command expand
+2. Execute directly in main context
+3. Interact with you to make choice
 
-1. **Context-efficient** - Only read necessary files
-2. **Actionable** - Provide concrete next steps
-3. **Focused** - No fluff, get to the point
-4. **Structured** - Consistent output format
-5. **Helpful** - Actually useful for making decisions
+## Benefits of This Architecture
 
-## Adding New Agents
+### Context Efficiency
+- Heavy analysis doesn't consume your conversation tokens
+- Main conversation stays focused
+- Can run multiple analyses without hitting limits
 
-To add a new agent:
+### Parallelization
+- Multiple agents can run concurrently
+- Each in its own isolated context
+- Faster completion for multiple tasks
 
-1. Create a `.md` file in `.claude/commands/`
-2. Add YAML frontmatter with `description`
-3. Write clear instructions for Claude
-4. Keep it focused on one task
-5. Update this README
+### Clarity
+- Agent tasks are well-defined and scoped
+- Clear separation between analysis and action
+- Easy to understand what each command does
+
+## When to Use Which
+
+### Use Agent Commands When:
+- Need to read and analyze multiple files
+- Want detailed technical analysis
+- Don't want to consume main context
+- Task is well-defined and autonomous
+
+### Use Simple Commands When:
+- Need user interaction
+- Task is quick and lightweight
+- Just browsing/navigating
+- Making choices or decisions
+
+## Adding New Commands
+
+### Adding an Agent Command:
+1. Create `/my-command.md` in `.claude/commands/`
+2. Add frontmatter with description
+3. Include Task tool invocation instructions:
+```markdown
+---
+description: My command description
+---
+
+Use the Task tool with subagent_type "general-purpose" to run the following task in an isolated context:
+
+"[Detailed autonomous task description]"
+
+After the agent completes, [what to do with results].
+```
+
+### Adding a Simple Command:
+1. Create `/my-command.md` in `.claude/commands/`
+2. Add frontmatter with description
+3. Write direct instructions for main context
+
+## Best Practices
+
+1. **Agent prompts should be autonomous** - The agent can't ask you questions
+2. **Be specific about files to read** - Help agent be efficient
+3. **Define clear output format** - Structured results are easier to use
+4. **Keep simple commands light** - Don't overload main context
+5. **Test commands work as expected** - Verify agents run independently
+
+## Context Token Management
+
+This architecture helps manage Claude Code's 200K token budget:
+
+- Main conversation: ~10-30K tokens (your active work)
+- Agent tasks: 10-50K tokens each (in isolated contexts)
+- Multiple agents: Can run without affecting main budget
+- Net result: More productive, longer sessions
 
 ## Tips
 
-- Use `/todo-pick` at the start of a coding session
-- Use `/impl-plan` before starting implementation
-- Use `/test-coverage` after adding new features
-- Use `/todo-review` periodically to keep TODO.md current
+- Use `/todo-pick` to start your session
+- Use `/impl-plan` before implementing features
+- Use `/test-coverage` after adding code
+- Use `/todo-review` periodically (weekly)
 - Use `/proposal-eval` when considering new features
 
-## Context Management
-
-These agents help keep your Claude Code context window efficient by:
-- Providing focused analysis without verbose explanations
-- Reading only the files needed for the specific task
-- Structuring output for quick scanning
-- Avoiding re-reading the entire codebase unnecessarily
-
-This is especially important for maintaining productive AI pair programming sessions.
+This workflow keeps your main context clean while getting deep analysis when needed.

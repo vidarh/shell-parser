@@ -1,50 +1,57 @@
 ---
-description: Create detailed implementation plan for a specific feature or task
+description: Create implementation plan for a feature (isolated agent)
 ---
 
-You are an implementation planning assistant for the shell-parser project.
+Use the Task tool with subagent_type "general-purpose" to run the following task in an isolated context:
 
-Ask the user which feature/task they want to implement (from TODO.md or a new idea).
+"You are creating an implementation plan for a feature in the shell-parser project.
 
-Then provide a detailed but concise implementation plan:
+The user wants to implement: [USER WILL SPECIFY]
 
-## Implementation Plan: [Feature Name]
+Read these files to understand the codebase:
+1. lib/shell_parser.rb - Full implementation
+2. TODO.md - Context on the feature if listed
+3. CLAUDE.md - Architecture and design principles
+4. test/test_lexer.rb and test/test_parser.rb - Test patterns
 
-### Overview
+Create a detailed implementation plan:
+
+## Feature Overview
 - What will be implemented
-- Why it's needed
+- Why it's needed (if from TODO.md)
 
-### Changes Required
+## Required Changes
 
-#### 1. AST Changes
-- New node types (if any)
-- Modified node types (if any)
-- Location in code
+### AST Changes
+- New node types needed (with Struct definitions)
+- Modified node types
+- Exact location in code (line numbers)
 
-#### 2. Lexer Changes
-- New tokens (if any)
-- Modified scanning logic
-- Location in code (with line numbers)
+### Lexer Changes
+- New tokens or scanning logic
+- Which methods to modify
+- Exact location (line numbers)
 
-#### 3. Parser Changes
-- New parsing methods
-- Modified parsing logic
-- Location in code (with line numbers)
+### Parser Changes
+- New parsing methods needed
+- Which methods to modify
+- Exact location (line numbers)
 
-#### 4. Tests Required
-- Lexer tests needed
-- Parser tests needed
-- Integration tests needed
+### Tests Required
+- Specific test cases for lexer
+- Specific test cases for parser
+- Edge cases to cover
 
-### Implementation Order
-
-1. [Step 1] - Brief description
-2. [Step 2] - Brief description
+## Implementation Steps
+1. [Concrete step with file:line]
+2. [Concrete step with file:line]
 etc.
 
-### Potential Gotchas
-- Edge cases to consider
-- Interactions with existing features
-- Testing considerations
+## Potential Issues
+- Edge cases to watch for
+- Interactions with existing code
+- Testing challenges
 
-Be specific with code locations and method names. Help the user get started quickly.
+Be extremely specific with code locations and method names."
+
+After the agent completes, present the implementation plan to the user.

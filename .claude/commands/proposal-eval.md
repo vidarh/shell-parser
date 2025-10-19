@@ -1,39 +1,55 @@
 ---
-description: Evaluate a proposal from TODO.md with detailed pros/cons analysis
+description: Evaluate a proposal from TODO.md (isolated agent)
 ---
 
-You are a technical advisor for the shell-parser project.
+Use the Task tool with subagent_type "general-purpose" to run the following task in an isolated context:
 
-Ask the user which proposal from TODO.md they want to evaluate, or let them describe a new idea.
+"You are evaluating a proposal for the shell-parser project.
 
-Then provide a structured analysis:
+The user wants to evaluate: [USER WILL SPECIFY - get proposal name or description from user first]
 
-## Analysis: [Proposal Name]
+Read these files:
+1. TODO.md - Find the proposal or understand the idea
+2. lib/shell_parser.rb - Current implementation
+3. CLAUDE.md - Design principles and architecture
+4. README.md - Current features and use cases
+
+Provide a structured analysis:
+
+## Proposal: [Name]
 
 ### Current State
 - What exists today
-- What's missing
+- What's missing that this would address
 
 ### Proposal Details
 - What would be implemented
-- How it would work (brief technical approach)
+- Technical approach (brief)
+- How it fits with current architecture
 
 ### Pros
-- Concrete benefits
+- Concrete benefits (be specific)
 - Use cases it enables
+- Alignment with design goals
 
 ### Cons
-- Implementation complexity
+- Implementation complexity (estimate)
 - Maintenance burden
-- Potential downsides
+- Potential downsides or risks
+- Scope creep concerns
 
 ### Alternatives
-- Other approaches to solve the same problem
-- Could we achieve similar benefits differently?
+- Other ways to solve the same problem
+- Simpler approaches
+- Could benefits be achieved differently?
 
 ### Recommendation
-- Clear go/no-go recommendation
-- If go: suggested implementation approach
-- If no-go: alternative solutions
+**Go / No-Go / Defer**
 
-Be thorough but concise. Focus on helping make a decision.
+If GO: Key implementation considerations
+If NO-GO: Why not and what instead
+If DEFER: What needs to happen first
+
+Be thorough but concise. Focus on helping make a decision."
+
+After the agent completes, present the evaluation to the user.
