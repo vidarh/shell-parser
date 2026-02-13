@@ -1,6 +1,13 @@
 # Shell Parser
 
-A compact Ruby parser for POSIX Shell Command Language syntax that produces a simple AST suitable for syntax highlighting and shell execution.
+A compact Ruby parser for  POSIX  Shell  Command  Language  syntax  that 
+produces a  simple  AST  suitable  for  syntax  highlighting  and  shell 
+execution.
+
+## Goal
+
+Remain compact and minimalist in design, while offering a reasonably
+complete parsing.
 
 ## Features
 
@@ -11,6 +18,26 @@ A compact Ruby parser for POSIX Shell Command Language syntax that produces a si
 - **Expansions** - Parses variable expansions (`$VAR`, `${VAR}`) and command substitution (`$(...)`, `` `...` ``)
 - **Command Structures** - Pipelines, lists (&&, ||, ;, &), and redirections
 - **Compact** - ~320 lines of clean, readable Ruby code
+
+## Installation
+
+Add this line to your application's Gemfile:
+
+```ruby
+gem 'shell_parser'
+```
+
+And then execute:
+
+```sh
+bundle install
+```
+
+Or install it yourself as:
+
+```sh
+gem install shell_parser
+```
 
 ## AST Node Types
 
@@ -293,3 +320,11 @@ These can be added incrementally as needed.
 ## References
 
 - [POSIX Shell Command Language Specification](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html)
+
+## rsh Integration Roadmap
+
+[rsh](https://github.com/vidarh/rsh) is a Ruby shell that currently uses an 80-line tokenizer for command parsing. The integration path with shell_parser:
+
+1. **Add as dependency** — Add `gem 'shell_parser'` to rsh's Gemfile and `require 'shell_parser'` in the main entry point.
+2. **Replace tokenizer** — Replace `tokenize_command` / `parse_shell_command` in `command_parser.rb` with `ShellParser.parse`, gaining proper AST-driven parsing for pipelines, lists, redirects, and quoting.
+3. **AST-driven execution** — Use the structured AST (`Command`, `Pipeline`, `List`) for execution instead of passing raw command strings to `exec`, enabling proper variable expansion, pipeline setup, and redirection handling within the Ruby process.
